@@ -399,7 +399,7 @@
   // Seed = the current calendar; the live ArgusIQ feed overrides this when reachable.
   var SEED = [
     {date:"2026-09-13T09:00:00+10:00", venue:"Calder Park", type:"Track Day", status:"open", note:"Limited Numbers", entry_url:ARGUS_ORIGIN+"/events"},
-    {date:"2026-11-08T09:00:00+10:00", venue:"Calder Park", type:"Track Day", status:"open", note:"Limited Numbers", entry_url:ARGUS_ORIGIN+"/events"},
+    {date:"2026-11-08T09:00:00+10:00", venue:"Calder Park", type:"Track Day", status:"open", note:"", entry_url:ARGUS_ORIGIN+"/events"},
     {date:"2026-12-20T09:00:00+11:00", venue:"Calder Park", type:"Christmas Track Day", status:"open", note:"Limited Numbers", entry_url:ARGUS_ORIGIN+"/events"}
   ];
 
@@ -416,7 +416,7 @@
         type: e.name && /christmas/i.test(e.name) ? "Christmas Track Day" : (e.type==="track_day"||e.type==="trackday" ? "Track Day" : (e.type||"Track Day")),
         status: e.status || "open",
         entries_open_at: e.entries_open_at || null,
-        note: e.note || (e.status==="scheduled" ? "Entries open soon" : "Limited Numbers"),
+        note: e.note != null ? e.note : (e.status==="scheduled" ? "Entries open soon" : ""),
         entry_url: e.entry_url || (ARGUS_ORIGIN+"/events")
       };
     });
@@ -449,7 +449,7 @@
           '<div class="ev-media">'+'<div class="tm-map"></div>'+'<div class="ev-badge"><span class="d">'+f.d+'</span><span class="m">'+f.m+'</span></div>'+'<div class="ev-venue-tag">'+esc(e.venue)+'</div>'+'</div>'+
           '<div class="ev-body"><h3>'+esc(e.venue)+'</h3>'+
           '<div class="ev-type">'+esc(e.type)+'</div>'+
-          '<div class="ev-note">'+esc(e.note)+'</div>'+cta+'</div></article>';
+          (e.note ? '<div class="ev-note">'+esc(e.note)+'</div>' : '')+cta+'</div></article>';
       }).join("");
     }
     // hero next event
@@ -459,7 +459,7 @@
       var setv=function(id,v){var el=document.getElementById(id); if(el) el.textContent=v;};
       setv("nextVenue", nxt.venue);
       setv("nextDate", f.long);
-      setv("nextMeta", nxt.status==="scheduled" ? "Entries open "+f.long : (nxt.note||"Limited Numbers"));
+      setv("nextMeta", nxt.status==="scheduled" ? "Entries open "+f.long : (nxt.note||""));
       ["nextEnter","heroEnter","enterNow"].forEach(function(id){ var a=document.getElementById(id); if(a && nxt.entry_url) a.setAttribute("href", nxt.entry_url); });
     }
   }
