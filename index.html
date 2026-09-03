@@ -412,6 +412,7 @@
       return {
         uuid: e.uuid || null,
         date: e.date,
+        name: e.name || null,
         venue: e.venue || venueLabel(e.venue_slug, "TBA"),
         type: e.name && /christmas/i.test(e.name) ? "Christmas Track Day" : (e.type==="track_day"||e.type==="trackday" ? "Track Day" : (e.type||"Track Day")),
         status: e.status || "open",
@@ -447,7 +448,7 @@
           : '<div class="ev-status">Entries open '+esc(f.long)+'</div>';
         return '<article class="ev">'+
           '<div class="ev-media">'+'<div class="tm-map"></div>'+'<div class="ev-badge"><span class="d">'+f.d+'</span><span class="m">'+f.m+'</span></div>'+'<div class="ev-venue-tag">'+esc(e.venue)+'</div>'+'</div>'+
-          '<div class="ev-body"><h3>'+esc(e.venue)+'</h3>'+
+          '<div class="ev-body"><h3>'+esc(e.name || e.venue)+'</h3>'+
           '<div class="ev-type">'+esc(e.type)+'</div>'+
           (e.note ? '<div class="ev-note">'+esc(e.note)+'</div>' : '')+cta+'</div></article>';
       }).join("");
